@@ -1,0 +1,18 @@
+# build output
+bin/
+obj/
+*.user
+.vs/
+# local data and logs (never commit)
+App_Data/
+*.db
+*.db-shm
+*.db-wal
+logs/
+# secrets
+appsettings.Local.json
+secrets.json
+.env
+# misc
+TestResults/
+*.log

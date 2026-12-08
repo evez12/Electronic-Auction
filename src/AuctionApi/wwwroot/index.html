@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electronic Auction</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1>Electronic Auction</h1>
+    </div>
+    <nav id="session" class="session" aria-label="Account"></nav>
+  </header>
+
+  <main class="layout">
+    <aside class="lots" aria-label="Auctions">
+      <form id="search-form" class="search" role="search">
+        <input id="search-input" type="search" maxlength="100" placeholder="Search by title" aria-label="Search by title">
+        <select id="status-filter" aria-label="Show auctions">
+          <option value="open">Open</option>
+          <option value="closed">Closed</option>
+          <option value="all">All</option>
+        </select>
+      </form>
+      <button id="new-lot-btn" class="primary full" type="button" hidden>New auction</button>
+      <ul id="lot-list" class="lot-list"></ul>
+    </aside>
+
+    <section id="lot-view" class="lot-view" aria-live="polite">
+      <p class="empty">Select an auction to see its price, deadline and bid history.</p>
+    </section>
+  </main>
+
+  <dialog id="auth-dialog" aria-labelledby="auth-title">
+    <form id="auth-form" class="dialog-form" autocomplete="off">
+      <h2 id="auth-title">Sign in</h2>
+      <label>Username
+        <input id="auth-username" name="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" autocomplete="username">
+      </label>
+      <label id="email-row" hidden>Email
+        <input id="auth-email" name="email" type="email" maxlength="254" autocomplete="email">
+      </label>
+      <label>Password
+        <input id="auth-password" name="password" type="password" required minlength="8" maxlength="64" autocomplete="current-password">
+      </label>
+      <p id="auth-hint" class="hint" hidden>At least 8 characters, with a letter and a digit.</p>
+      <p id="auth-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="auth-switch" type="button" class="ghost"></button>
+        <button type="button" class="ghost" id="auth-cancel">Cancel</button>
+        <button type="submit" class="primary" id="auth-submit">Sign in</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="lot-dialog" aria-labelledby="lot-dialog-title">
+    <form id="lot-form" class="dialog-form" autocomplete="off">
+      <h2 id="lot-dialog-title">New auction</h2>
+      <label>Title
+        <input id="lot-title" required minlength="3" maxlength="100">
+      </label>
+      <label>Description
+        <textarea id="lot-description" maxlength="1000" rows="3"></textarea>
+      </label>
+      <label>Starting price (AZN)
+        <input id="lot-price" type="number" min="0.01" step="0.01" required>
+      </label>
+      <label>Duration
+        <select id="lot-duration">
+          <option value="2">2 minutes</option>
+          <option value="10">10 minutes</option>
+          <option value="60">1 hour</option>
+          <option value="1440">1 day</option>
+        </select>
+      </label>
+      <p id="lot-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="ghost" id="lot-cancel">Cancel</button>
+        <button type="submit" class="primary">Start auction</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
